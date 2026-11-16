@@ -98,7 +98,7 @@
             BindsTo = [ "pipewire.service" ];
           };
 
-          Service.ExecStart = lib.getExe pkgs.molecule;
+          Service.ExecStart = "${lib.getExe pkgs.molecule} -l 127.0.0.1:29326";
         };
 
         wlsunset = {
