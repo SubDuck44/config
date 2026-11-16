@@ -35,7 +35,7 @@ in
 
     systemd.user.services.emacs.Service = {
       Environment = [ "LSP_USE_PLISTS=true" ];
-      Restart = lib.mkForce "always";
+      Restart = mkForce "always";
     };
 
     programs.emacs.overrides = _: epkgs: {
@@ -359,7 +359,7 @@ in
           org-drill = {
             package = ep: ep.org-drill.overrideAttrs (old: {
               # org is part of emacs
-              packageRequires = lib.remove ep.org old.packageRequires;
+              packageRequires = remove ep.org old.packageRequires;
             });
 
             commands = "org-drill-strip-all-data";
