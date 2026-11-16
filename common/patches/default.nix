@@ -52,7 +52,5 @@
         molecule
         nomm
         ;
-
-      inherit (obscura.nvidia.entries) nvtop;
     }));
 }
