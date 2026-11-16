@@ -15,8 +15,6 @@
           }
         '';
       };
-
-      mpd-mpris.enable = true;
     };
 
     programs.ncmpcpp = {
