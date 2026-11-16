@@ -193,16 +193,18 @@
         ".cache/wayvr" = { };
 
         ".config/Audacity" = { };
-        ".config/audacity4" = { };
         ".config/PCSX2" = { };
         ".config/aseprite" = { };
+        ".config/audacity4" = { };
         ".config/dconf" = { };
         ".config/equibop" = { };
+        ".config/gh" = { };
+        ".config/openttd" = { };
         ".config/qBittorrent" = { };
         ".config/qalculate" = { };
         ".config/steamguard-cli" = { };
-        ".config/openttd" = { };
 
+        ".local/share/Bay 12 Games" = { };
         ".local/share/CKAN" = { };
         ".local/share/Mindustry" = { };
         ".local/share/NOMM" = { };
