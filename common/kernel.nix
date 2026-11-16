@@ -1,14 +1,11 @@
-{ pkgs, ... }:
+{ pkgs, self, ... }:
 let
-  pkgs' = pkgs;
+  mvs = import self.inputs.obscura.inputs.multiverse {
+    inherit (pkgs) config;
+    inherit (pkgs.stdenv) system;
+  };
 
-  # pkgs' = (import (builtins.fetchTarball {
-  #   url = "https://github.com/nixos/nixpkgs/tarball/";
-  #   sha256 = "sha256-3av0pIjlOWQ6rDbNOmpUSvbNnJkGORQKKjb4LtCZsIY=";
-  # })) {
-  #   config.allowUnfree = true; # ugly >_<
-  #   inherit (pkgs.stdenv) system;
-  # };
+  pkgs' = mvs.at (mvs.revOf "linux_zen" "7.2.15");
 in
 {
   boot = {
