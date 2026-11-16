@@ -40,6 +40,7 @@
           feh
           ffmpeg
           gamescope
+          gh
           godot
           gucharmap
           keysmash
