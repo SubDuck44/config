@@ -32,7 +32,7 @@
       prettypst  .__assign = obscura.my-prettypst;
       tuigreet   .__assign = obscura.my-tuigreet;
 
-      factorio-space-age.__input.makeDesktopItem.__hijack.exec.__prepend = "gamemoderun ";
+      # factorio-space-age.__input.makeDesktopItem.__hijack.exec.__prepend = "gamemoderun ";
 
       syncplay.__output = {
         patches.__append = [
