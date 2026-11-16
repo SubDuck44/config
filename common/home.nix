@@ -58,6 +58,7 @@
           pulsemixer
           pwgen
           qbittorrent
+          raddbg
           sl
           steamguard-cli
           swaybg

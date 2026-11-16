@@ -51,6 +51,7 @@
         keysmash
         molecule
         nomm
+        raddbg
         ;
     }));
 }
