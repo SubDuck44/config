@@ -438,6 +438,10 @@
           };
 
           company = {
+            bind = ''
+              ("M-SPC" . company-complete)
+            '';
+
             custom = ''
               (company-dabbrev-downcase nil)
               (company-dabbrev-ignore-case t)
