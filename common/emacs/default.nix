@@ -728,10 +728,9 @@ in
 
             extraPackages = with pkgs; [
               prettier
+              svelte-language-server
               vscode-css-languageserver
               vscode-html-languageserver
-              svelte-language-server
-
             ];
 
             mode = ''
@@ -878,6 +877,7 @@ in
               (go-mode         . lsp-deferred)
               (sh-mode         . lsp-deferred)
               (typescript-mode . lsp-deferred)
+              (js-mode         . lsp-deferred)
               (typst-ts-mode   . lsp-deferred)
               (web-mode        . lsp-deferred)
 
