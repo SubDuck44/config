@@ -332,6 +332,15 @@
             hook = "org-mode";
           };
 
+          org-drill = {
+            package = ep: ep.org-drill.overrideAttrs (old: {
+              # org is part of emacs
+              packageRequires = lib.remove ep.org old.packageRequires;
+            });
+
+            commands = "org-drill-strip-all-data";
+          };
+
           hl-todo = {
             hook = "prog-mode text-mode";
 
