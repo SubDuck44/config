@@ -25,6 +25,11 @@
         "services.sync.scheduler.idleTime" = 10;
         "services.sync.scheduler.immediateInterval" = 10;
 
+        # recognize special TLDs
+        "browser.fixup.domainsuffixwhitelist.vpn" = true;
+        "browser.fixup.domainsuffixwhitelist.bunny" = true;
+        "browser.fixup.domainsuffixwhitelist.laniakea" = true;
+
         # disable preview of active tab on mouse over
         "browser.tabs.hoverPreview.showThumbnails" = false;
 
