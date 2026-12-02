@@ -234,9 +234,7 @@
 
                 ;; field
                 ("school"      . nil)
-                ("leisure"     . nil)
                 ("nori"        . nil)
-                ("work"        . nil)
                 ("programming" . nil)
 
                 ;; misc
@@ -646,10 +644,10 @@
                        (:name "School"
                          :tag "school"
                        )
-                       (:name "Work"
-                         :tag "work")
-                       (:name "Leisure"
-                         :tag "leisure")))))))))
+                       (:name "Nori"
+                         :tag "nori")
+                       (:name "Programming"
+                         :tag "programming")))))))))
             '';
           };
 
