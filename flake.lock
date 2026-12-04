@@ -14,11 +14,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795440769,
-        "narHash": "sha256-ADfaUW59QMFGbgvOjBU8u/JWMoyZUPayuWYR4VO/Am4=",
+        "lastModified": 1796373726,
+        "narHash": "sha256-5j3PcT3Jy17Zwf9YyOIRjI++fpoS2vpYg+V46nJ3rLg=",
         "owner": "42loco42",
         "repo": "aquaris",
-        "rev": "15534569da5356a8762237d71317e50c98e6d72a",
+        "rev": "916efd81bd9cdc8719669ce768a5db6cdeccb340",
         "type": "github"
       },
       "original": {
