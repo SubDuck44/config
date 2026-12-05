@@ -46,6 +46,7 @@
           keysmash
           libnotify
           libqalculate
+          lice
           mpv
           neo
           nomm
