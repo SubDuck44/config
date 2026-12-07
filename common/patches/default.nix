@@ -47,6 +47,7 @@
       };
     } // builtins.mapAttrs (_: x: { __assign = x; }) {
       inherit (obscura)
+        avahi-proxy
         bun2nix
         keysmash
         molecule
