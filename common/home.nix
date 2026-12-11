@@ -47,7 +47,6 @@
           libnotify
           libqalculate
           lice
-          mpv
           neo
           nomm
           nvtop
@@ -172,6 +171,16 @@
               selection-text = "fbf1c7ff";
               match = "fbf1c7ff";
             };
+          };
+        };
+
+        mpv = {
+          enable = true;
+
+          config = {
+            ao = "pulse";
+            hwdec = "auto";
+            gpu-context = "x11egl";
           };
         };
       };
