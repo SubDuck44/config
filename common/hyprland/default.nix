@@ -337,7 +337,7 @@
 
         ##### misc ######
         Print = raw (exec "flameshot gui -r | wl-copy");
-        l = function ''switchMood()'';
+        l = function "switchMood()";
 
         "code:47" = dsp ''
           send_shortcut({
