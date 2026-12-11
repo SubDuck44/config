@@ -217,7 +217,6 @@
         ".config/qalculate" = { };
         ".config/steamguard-cli" = { };
 
-        ".local/share/Bay 12 Games" = { };
         ".local/share/CKAN" = { };
         ".local/share/Mindustry" = { };
         ".local/share/NOMM" = { };
