@@ -33,6 +33,11 @@ in
     ${avahi-domain} = "0.0.0.0:5354";
   };
 
+  aquaris.persist.dirs = {
+    "/var/lib/cups" = { };
+    "/var/cache/cups" = { };
+  };
+
   systemd.services.avahi-proxy = {
     serviceConfig.ExecStart = join " " [
       "${getExe pkgs.avahi-proxy} run"
