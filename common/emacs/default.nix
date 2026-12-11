@@ -561,6 +561,8 @@ in
               (global-display-line-numbers-mode t)
               (set-face-background 'line-number nil)
               (set-face-foreground 'line-number "#ebdbb2")
+              (set-face-attribute  'line-number              nil :inherit 'default)
+              (set-face-attribute  'line-number-current-line nil :inherit 'default)
             '';
             custom = "(display-line-numbers-type 'visual)";
           };
