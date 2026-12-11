@@ -65,6 +65,7 @@
           swaybg
           thunderbird
           timer
+          tokei
           umu-launcher
           wayvr
           wl-clipboard
