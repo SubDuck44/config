@@ -3,6 +3,12 @@ fmt = string.format
 local mouse_active = true
 local workMood = false
 
+function toggleMouse()
+	mouse_active = not mouse_active
+	hl.device({ name = "razer-razer-basilisk-v3", enabled = mouse_active })
+	hl.device({ name = "elan0307:00-04f3:3282-touchpad", enabled = mouse_active })
+end
+
 function switchMood()
 	workMood = not workMood
 	if workMood then

@@ -352,11 +352,7 @@
         "mouse:272" = dsp "window.drag()";
         "mouse:273" = dsp "window.resize()";
 
-        S-m = function ''
-          mouse_active = not mouse_active
-          hl.device({ name = "razer-razer-basilisk-v3", enabled = mouse_active })
-          hl.device({ name = "elan0307:00-04f3:3282-touchpad", enabled = mouse_active })
-        '';
+        S-m = function "toggleMouse()";
 
         S-s = function ''
           if hl.get_config("input.kb_layout") == "de" then
