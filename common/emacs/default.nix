@@ -683,10 +683,10 @@ in
                        (:name "School"
                          :tag "school"
                        )
-                       (:name "Nori"
-                         :tag "nori")
                        (:name "Programming"
-                         :tag "programming")))))))))
+                         :tag "programming")
+                       (:name "Nori"
+                         :tag "nori")))))))))
             '';
           };
 
