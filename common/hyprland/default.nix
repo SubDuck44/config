@@ -70,6 +70,10 @@
             layout = "dwindle";
           };
 
+          cursor = {
+            inactive_timeout = 2.0;
+          };
+
           decoration = {
             rounding = 4;
             rounding_power = 2;
@@ -288,104 +292,106 @@
         }
       ];
 
-      binds = f: with f; {
-        ##### programs #####
-        Return = function "terminal()";
-        S-Return = execR "foot" { floating = true; };
 
-        e = exec "emacsclient -nc";
-        S-e = exec "emacsclient -e '(save-buffers-kill-emacs)'";
-        x = exec "fuzzel";
-        i = exec "foot htop";
-        m = execR "foot ncmpcpp" { floating = true; focus_on_activate = true; dim_around = true; };
-        p = execR "foot pulsemixer" { floating = true; focus_on_activate = true; dim_around = true; };
-        w = exec "librewolf";
+      binds = f: with f;
+        {
+          ##### programs #####
+          Return = function "terminal()";
+          S-Return = execR "foot" { floating = true; };
 
-        ##### kill things #####
-        q = function ''
-          window = hl.get_active_window()
-          if window.class == "librewolf" and window.initial_title == "LibreWolf" then
-            hl.dispatch(hl.dsp.send_shortcut({
-              mods = "CTRL",
-              key = "q",
-              window = window,
-            }))
-          else
-            hl.dispatch(hl.dsp.window.close())
-          end
-        '';
+          e = exec "emacsclient -nc";
+          S-e = exec "emacsclient -e '(save-buffers-kill-emacs)'";
+          x = exec "fuzzel";
+          i = exec "foot htop";
+          m = execR "foot ncmpcpp" { floating = true; focus_on_activate = true; dim_around = true; };
+          p = execR "foot pulsemixer" { floating = true; focus_on_activate = true; dim_around = true; };
+          w = exec "librewolf";
 
-        S-q = function ''
-          hl.dispatch(hl.dsp.window.kill())
-        '';
+          ##### kill things #####
+          q = function ''
+            window = hl.get_active_window()
+            if window.class == "librewolf" and window.initial_title == "LibreWolf" then
+              hl.dispatch(hl.dsp.send_shortcut({
+                mods = "CTRL",
+                key = "q",
+                window = window,
+              }))
+            else
+              hl.dispatch(hl.dsp.window.close())
+            end
+          '';
 
-        ##### fullscreen #####
-        f = fullscreen { internal = 1; };
-        C-f = fullscreen { internal = 2; };
-        A-f = fullscreen { client = 2; };
+          S-q = function ''
+            hl.dispatch(hl.dsp.window.kill())
+          '';
 
-        ##### media keys #####
-        XF86AudioLowerVolume = raw (exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%-");
-        XF86AudioRaiseVolume = raw (exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%+");
-        XF86AudioMute = raw (exec "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle");
-        XF86AudioMicMute = raw (exec "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle");
-        XF86AudioPlay = raw (exec "mpc toggle");
-        XF86AudioPrev = raw (exec "mpc prev");
-        XF86AudioNext = raw (exec "mpc next");
-        XF86MonBrightnessDown = raw (exec "brightnessctl set 10%-");
-        XF86MonBrightnessUp = raw (exec "brightnessctl set 10%+");
+          ##### fullscreen #####
+          f = fullscreen { internal = 1; };
+          C-f = fullscreen { internal = 2; };
+          A-f = fullscreen { client = 2; };
 
-        ##### misc ######
-        Print = raw (exec "flameshot gui -r | wl-copy");
-        l = function "switchMood()";
+          ##### media keys #####
+          XF86AudioLowerVolume = raw (exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%-");
+          XF86AudioRaiseVolume = raw (exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%+");
+          XF86AudioMute = raw (exec "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle");
+          XF86AudioMicMute = raw (exec "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle");
+          XF86AudioPlay = raw (exec "mpc toggle");
+          XF86AudioPrev = raw (exec "mpc prev");
+          XF86AudioNext = raw (exec "mpc next");
+          XF86MonBrightnessDown = raw (exec "brightnessctl set 10%-");
+          XF86MonBrightnessUp = raw (exec "brightnessctl set 10%+");
 
-        "code:47" = dsp ''
-          send_shortcut({
-            mods = "ctrl",
-            key = "code:47",
-            window = "class: ^(com\\.obsproject\\.Studio)$",
-          })
-        '';
+          ##### misc ######
+          Print = raw (exec "flameshot gui -r | wl-copy");
+          l = function "switchMood()";
 
-        v = dsp ''window.float({ "toggle" })'';
-
-        "mouse:272" = dsp "window.drag()";
-        "mouse:273" = dsp "window.resize()";
-
-        S-m = function "toggleMouse()";
-
-        S-s = function ''
-          if hl.get_config("input.kb_layout") == "de" then
-            hl.notification.create({
-              text = "Spanish mode",
-              duration = 2000,
-              icon = "info",
-              color = "#fe8019",
+          "code:47" = dsp ''
+            send_shortcut({
+              mods = "ctrl",
+              key = "code:47",
+              window = "class: ^(com\\.obsproject\\.Studio)$",
             })
+          '';
 
-            hl.config({
-              input = {
-                kb_layout = "spanish",
-                kb_variant = "",
-              },
-            })
-          else
-            hl.notification.create({
-              text = "German mode",
-              duration = 2000,
-              icon = "info",
-              color = "#83e598",
-            })
+          v = dsp ''window.float({ "toggle" })'';
 
-            hl.config({
-              input = {
-                kb_layout = "de",
-                kb_variant = "nodeadkeys",
-              },
-            })
-          end
-        '';
-      };
+          "mouse:272" = dsp "window.drag()";
+          "mouse:273" = dsp "window.resize()";
+
+          S-m = function "toggleMouse()";
+
+          S-s = function ''
+            if hl.get_config("input.kb_layout") == "de" then
+              hl.notification.create({
+                text = "Spanish mode",
+                duration = 2000,
+                icon = "info",
+                color = "#fe8019",
+              })
+
+              hl.config({
+                input = {
+                  kb_layout = "spanish",
+                  kb_variant = "",
+                },
+              })
+            else
+              hl.notification.create({
+                text = "German mode",
+                duration = 2000,
+                icon = "info",
+                color = "#83e598",
+              })
+
+              hl.config({
+                input = {
+                  kb_layout = "de",
+                  kb_variant = "nodeadkeys",
+                },
+              })
+            end
+          '';
+        };
     };
 
     wayland.windowManager.hyprland.plugins = with pkgs.hyprlandPlugins; [
