@@ -220,10 +220,10 @@ in
               (org-agenda-start-day "-3d")
 
               (org-capture-templates
-                '(("t" "Todo" entry (file+headline "~/org/todo.org" "Tasks")
-                "* TODO [#B] %? :sterm:short:leisure:\n:Created: %T\n")
-                ("r" "Recorring Task" entry (file+headline "~/org/todo.org" "Recurring")
-                "* TODO [#B] %? :short:work:\n:Created: %T\n")
+                '(("t" "Todo" entry (file+headline "~/org/todo.org" "Task")
+                "* TODO [#B] %? :sterm:short:\n:Created: %T\n")
+                ("r" "Recurring Task" entry (file+headline "~/org/todo.org" "Recurring")
+                "* TODO [#B] %? :lterm:short:recurring:\n:Created: %T\n")
                 ))
 
               (org-todo-keywords
