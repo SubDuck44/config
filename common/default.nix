@@ -12,5 +12,4 @@
 
   services.speechd.enable = false;
 
-  systemd.services.keysmash = { };
 }
