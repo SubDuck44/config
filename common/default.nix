@@ -12,4 +12,5 @@
 
   services.speechd.enable = false;
 
+  services.kmscon.enable = true;
 }
